@@ -3,8 +3,7 @@ config :ash, policies: [show_policy_breakdowns?: true]
 
 # Configure your database
 config :task_manager, TaskManager.Repo,
-  username: "postgres",
-  password: "postgres",
+  username: "mg",
   hostname: "localhost",
   database: "task_manager_dev",
   stacktrace: true,
