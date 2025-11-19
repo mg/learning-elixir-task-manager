@@ -68,6 +68,17 @@ defmodule TaskManager.Organizations.Organization do
                    action: :register_with_password,
                    authorize?: false
                  ),
+               {:ok, _memmbership} <-
+                 Ash.create(
+                   TaskManager.Organizations.Membership,
+                   %{
+                     user_id: user.id,
+                     organization_id: org.id,
+                     role: :owner
+                   },
+                   tenant: org.id,
+                   authorize?: false
+                 ),
                {:ok, final_org} <- Ash.update(org, %{owner_id: user.id}, authorize?: false) do
             {:ok, final_org}
           else
@@ -118,6 +129,17 @@ defmodule TaskManager.Organizations.Organization do
   relationships do
     belongs_to :owner, TaskManager.Accounts.User do
       source_attribute :owner_id
+      public? true
+    end
+
+    has_many :memberships, TaskManager.Organizations.Membership do
+      public? true
+    end
+
+    many_to_many :users, TaskManager.Accounts.User do
+      through TaskManager.Organizations.Membership
+      source_attribute_on_join_resource :organization_id
+      destination_attribute_on_join_resource :user_id
       public? true
     end
   end

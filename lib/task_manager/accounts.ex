@@ -7,6 +7,9 @@ defmodule TaskManager.Accounts do
 
   resources do
     resource TaskManager.Accounts.Token
-    resource TaskManager.Accounts.User
+
+    resource TaskManager.Accounts.User do
+      define :read_user, action: :read
+    end
   end
 end
